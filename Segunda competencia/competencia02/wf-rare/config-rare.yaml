@@ -14,12 +14,14 @@ training:
   undersampling_final: 0.10                                                          #BASELINE
   hp_conversion: true
   training_pct: 100                                                            #BASELINE
+  pesos: "exp_invertido"     # ninguno | exp_invertido | lineal_invertido
+  vida_media: 6              # meses; solo se usa con exp_invertido
   cortes: !expr seq(from = 9000, to= 15000, by = 500)
   semillas_finales: 64
   campos_excluidos: ["numero_de_cliente", "foto_mes", "clase_ternaria"]       #BASELINE
 
 bayesian:
-  exp_name: "comp02_p00_base"
+  exp_name: "comp02_p01a_expinv"
   kmaldicion: 3                                            #BASELINE
   ksemillerio: 32                                           #BASELINE
   repe: 1                                                  #BASELINE

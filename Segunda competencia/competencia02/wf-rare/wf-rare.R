@@ -185,6 +185,8 @@ PARAM$cortes <- config$training$cortes
 PARAM$trainingstrategy$undersampling <- config$training$undersampling
 PARAM$trainingstrategy$undersampling_final <- config$training$undersampling_final
 PARAM$trainingstrategy$hp_conversion <- config$training$hp_conversion
+PARAM$trainingstrategy$pesos <- if (is.null(config$training$pesos)) "ninguno" else config$training$pesos
+PARAM$trainingstrategy$vida_media <- config$training$vida_media
 
 # diapositiva: ksemillerio 1, repe 1, iteraciones 10
 PARAM$hyperparametertuning$kmaldicion <- config$bayesian$kmaldicion      # se va a quedar con el menor
@@ -582,14 +584,53 @@ Estimar_lightgbm <- function(xs) {
   return( list( metrica = res1$metrica) )
 }
 
+# ---- pesos temporales por mes ----
+# ninguno: sin pesos
+# exp_invertido: peso 1 en el mes mas viejo; se divide por 2 cada vida_media meses hacia lo reciente
+# lineal_invertido: peso n en el mes mas viejo, decrece de a 1 hasta 1 en el mes mas reciente
+# los pesos se definen una sola vez sobre train_final, de modo que cada mes tiene el mismo
+# peso crudo en la BO (train) y en el modelo final (train_final)
+pesos_por_mes <- function(meses, tipo, vida_media) {
+  meses <- sort(unique(meses))
+  pos <- seq_along(meses)                       # 1 = mes mas viejo
+  w <- switch(tipo,
+    ninguno          = rep(1, length(meses)),
+    exp_invertido    = 2^(-(pos - 1) / vida_media),
+    lineal_invertido = rev(pos),
+    stop("Tipo de pesos sin implementar: ", tipo)
+  )
+  setNames(as.numeric(w), meses)
+}
+
+# peso de cada fila segun su mes, normalizado a media 1 sobre las filas indicadas; NULL sin pesos
+pesos_filas <- function(foto_mes_filas) {
+  if (PARAM$trainingstrategy$pesos == "ninguno") return(NULL)
+  w <- unname(PARAM$pesos_mes[as.character(foto_mes_filas)])
+  stopifnot(!anyNA(w))
+  w / mean(w)
+}
+
+# diagnostico en el log: tamano efectivo de la muestra (Kish) y proporcion de positivos con y sin pesos
+diagnostico_pesos <- function(w, y, etiqueta) {
+  cat(etiqueta, "| ESS de Kish:", round(sum(w)^2 / sum(w^2)), "de", length(w),
+      "| prop. positivos ponderada:", round(sum(w * y) / sum(w), 5),
+      "| sin ponderar:", round(mean(y), 5), "\n")
+}
+
+PARAM$pesos_mes <- pesos_por_mes(PARAM$train_final, PARAM$trainingstrategy$pesos, PARAM$trainingstrategy$vida_media)
+cat("Pesos:", PARAM$trainingstrategy$pesos, "| vida media:", PARAM$trainingstrategy$vida_media, "\n")
+print(round(PARAM$pesos_mes, 4))
+
 # ---- celda 37 ----
 # dejo los datos de training en el formato que necesita LightGBM
 
 dtrain <- lgb.Dataset(
   data = data.matrix(dataset_train[training == 1L, campos_buenos, with = FALSE]),
   label = dataset_train[training == 1L, clase01],
+  weight = pesos_filas(dataset_train[training == 1L, foto_mes]),   # NULL sin pesos
   free_raw_data = FALSE
 )
+if (PARAM$trainingstrategy$pesos != "ninguno") diagnostico_pesos(pesos_filas(dataset_train[training == 1L, foto_mes]), dataset_train[training == 1L, clase01], "Pesos BO")
 
 nrow(dtrain)
 ncol(dtrain)
@@ -725,9 +766,10 @@ dataset_train_sample <- dataset_train[
 
 dtrain_final <- lgb.Dataset(
   data= data.matrix(dataset_train_sample[, campos_buenos, with = FALSE]),
-  label= dataset_train_sample[, clase01]
+  label= dataset_train_sample[, clase01],
+  weight= pesos_filas(dataset_train_sample[, foto_mes])   # NULL sin pesos
 )
-
+if (PARAM$trainingstrategy$pesos != "ninguno") diagnostico_pesos(pesos_filas(dataset_train_sample[, foto_mes]), dataset_train_sample[, clase01], "Pesos final")
 
 for (j in seq_along(PARAM$semillas_final)) {
   sem <- PARAM$semillas_final[j]
