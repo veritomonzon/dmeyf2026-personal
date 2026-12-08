@@ -42,11 +42,8 @@ el 15B_baseline.
 | `vida_media` | **6** | Solo con `exp_invertido` | Fijada a priori en Exp 15B | — |
 | `fe_intrames` | **`false`** \| `true` | Después de data quality y antes de los lags/deltas | Grupo A, v3: 78 FE seleccionadas vs baseline 6/6, p = 0,016, mediana +4,62 M | componente del modelo final (fe78); walk-forward completo el 07-dic, se queda (sección 4.1) |
 | `campos_quitar` | **vacío** \| `["internet", "tmobile_app", "cmobile_app_trx"]` (menos3) \| `["internet"]` (sinint) | Después de data quality y antes del FE | Grupo "atributos que restan", Experimento 23: 501.215.000 contra baseline 500.005.000 | menos3 no entra: cae fuera de 202106 (sección 5.1); sinint entra al modelo final (sección 4.2) |
-| `bo_ranking` | **1** \| 6 | Entrenamiento final: fila de `BO_log.txt` (ordenado por AUC) que se usa | G. Denicolay, J-Clase 16. Réplica exploratoria sobre el baseline (sección 5.2): fila 6 5/5, mediana +1,21 M | el paso 3 no se corrió; en producción queda en 1 |
-| `kmaldicion` | **1** \| 3 (a confirmar) | BO: cuando una evaluación supera a la mejor hasta ese momento, se reentrena con k−1 semillas más de LightGBM y se registra la AUC mínima. Es el campo `bayesian: kmaldicion` del yaml; no requiere cambios al script | Corrección de la maldición del ganador incluida en BF_nuevo; sin evidencia previa propia | no se corrió: en la réplica de `bo_ranking` ganó la fila 6
-| `undersampling` | **0,10** | Entrenamiento | Exp undersampling | descartado: no dio en los experimentos colaborativos; queda en 0,10 |
-| `peso_baja1` | a definir | Target | Exp target | descartado: no dio en los experimentos colaborativos |
-| `ensamble` | a definir | Producción | Exp ensambles | descartado como perilla: no dio en los experimentos colaborativos. El modelo final es un ensamble de componentes elegido con el stepwise (sección 4.2) |
+| `bo_ranking` | **1** \| 6 | Entrenamiento final: fila de `BO_log.txt` (ordenado por AUC) que se usa | G. Denicolay, J-Clase 16. Réplica exploratoria sobre el baseline (sección 5.2): fila 6 5/5, mediana +1,21 M | no se probó sobre el modelo final; en producción queda en 1 |
+| `kmaldicion` | **1** \| 3 | BO: cuando una evaluación supera a la mejor hasta ese momento, se reentrena con k−1 semillas más de LightGBM y se registra la AUC mínima. Es el campo `bayesian: kmaldicion` del yaml; no requiere cambios al script | Corrección de la maldición del ganador incluida en BF_nuevo; sin evidencia previa propia | no se corrió: en la réplica de `bo_ranking` ganó la fila 6
 
 Parámetro de ejecución: `bo_reutilizar` (**vacío**). Toma el `BO_log.txt` de otra
 corrida de la misma primigenia, saltea la BO y corre solo el entrenamiento final. El resultado es igual
@@ -87,8 +84,7 @@ deltas quedan ~1.150 columnas.
 - Motivo: para este modelo un candidato entra al modelo final solo si también gana fuera de 202106.
 - Ventanas: predecir 202104, 202105 y 202106. Cada ventana corre `train`, `validate`, `train_final`
   y `future` un mes hacia atrás y mantiene un mes de gap (p. ej., `future` 202105: `train_final`
-  201901-202103, gap 202104). Yamls `bf-nuevo/wf<mes>_<brazo>.yaml`, `exp_name`
-  `comp02bf_wf<mes>_<brazo>`.
+  201901-202103, gap 202104). 
 - Hiperparámetros: `bo_reutilizar` sobre los `BO_log.txt` del Exp 15B (15B_baseline; 15B_lineal_invertido
   para `lineal_invertido`). 10 semillas finales y las 6 primigenias de screening.
 - Candidatos: menos3 (`campos_quitar`), fe78 (`fe_intrames: true`) y `lineal_invertido`, cada uno
@@ -164,7 +160,7 @@ Diferencia candidato − baseline en ganancia máxima suavizada (M), misma venta
 | 1b | 0 + `pesos: lineal_invertido` | `15B_lineal_invertido` | 0 | 6 | +6,89 | 6/6 | 0,016 | descartado en walk-forward (sección 5.1) | 06-dic |
 | 2 | 0 + `fe_intrames: true` (fe78) | `comp02bf_wf202106_fe78` | 0 | 6 | +8,44 | 6/6 | 0,016 | entra a los modelos 1 y 2 | 06-dic |
 | — | 0 + menos3 (`campos_quitar`) | `comp02bf_wf202106_menos3` | 0 | 6 | +3,89 | 6/6 | 0,016 | descartado en walk-forward (sección 5.1) y en el stepwise (sección 4.2) | 06-dic |
-| exploratorio | 0 + `bo_ranking: 6` | `comp02bf_bor6_base` | 0 | 5 | +1,21 | 5/5 | — | no decide; el paso 3 no se corrió | 05-dic |
+| exploratorio | 0 + `bo_ranking: 6` | `comp02bf_bor6_base` | 0 | 5 | +1,21 | 5/5 | — | no decide | 05-dic |
 | — | EPIC (otro workflow) | `comp02epic_f202106` | 15B_baseline | 6 | −0,41 | 3/6 | — | no entra en el stepwise (sección 4.2) | 07-dic |
 | modelo 2 | base + fe78 + sinint (`campos_quitar: ["internet"]`) | `comp02bf_wf202106_sinint` | base + fe78 | 6 | +2,25 | 6/6 | 0,016 | entra al modelo 2, el que se entrega | 07-dic |
 
@@ -211,10 +207,7 @@ reemplazó esa decisión. El paso 2 se corrió sobre el baseline porque `exp_inv
   bien (`APAGAR=no` la deja prendida). `sinint/correr_sinint.sh` prepara una VM nueva (código,
   dataset, BO del Exp 15B) y encadena el chequeo en 202106 con la producción. En la Mac:
   `nohup caffeinate -i` y `/usr/bin/time -l`.
-- Requisitos: `~/exp_comp02` tiene que existir antes de lanzar (`mustWork = TRUE`); `bf-nuevo.R` lee
-  `config-bf.yaml`, que tiene que existir aunque se pase otro yaml por argumento. No editar el script
-  mientras corre: Rscript lo lee de a partes.
-- La producción se repartió en la Mac mini y 5 VM (3 primigenias por máquina) para terminar en ~2 días.
+- La producción se repartió en la Mac mini y 5 VM (2-4 primigenias por máquina) para terminar en ~2 días.
 - Resultados en `exp_comp02/`; las corridas recicladas del Exp 15B, en `github/exp/`.
 
 ## 8. Limitaciones
