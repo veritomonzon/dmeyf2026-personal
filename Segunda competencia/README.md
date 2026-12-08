@@ -25,13 +25,6 @@ de stepwise con componentes que muestran ganancia en 202106.
   `_<primigenia>`. Cada carpeta de resultados guarda la copia del yaml con que corrió. Un solo yaml,
   que se modifica por máquina (rutas y `num_threads`).
 
-### 2.1 Por qué BF_nuevo y no wf-rare
-- wf-rare (paso 0, 6 primigenias): ganancia máxima en 202106, mediana 486,2 M (rango 481,5-498,4 M).
-- BF_nuevo (15B_baseline, 5 primigenias): mediana 491,17 M; ensamble de primigenias 495,82 M.
-- BF_nuevo elige modelos grandes (3.661-4.059 árboles, 1.299-1.924 hojas, `learning_rate` 0,005);
-  wf-rare usa 32 árboles x 32 hojas.
-- La rama wf-rare se da de baja.
-
 ## 3. Perillas
 Cada perilla es un campo del bloque `training:` de `config-bf.yaml`. Su valor por defecto reproduce
 el 15B_baseline.
