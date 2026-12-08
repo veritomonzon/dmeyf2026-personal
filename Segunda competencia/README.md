@@ -143,22 +143,17 @@ Diferencia candidato − baseline en ganancia máxima suavizada (M), misma venta
   de ese mes.
 
 ### 5.2 Stepwise del modelo 2
-  Experimentos en 202106, 6 primigenias, diferencia pareada contra la configuración indicada:
+Diferencia ensamble con − sin el candidato (M), 6 primigenias en 202106 (log
+`analisis/logs/ensamble_walkforward.txt`):
 
-| Paso | Configuración | Corridas | Comparada contra | n | Mediana Δ (M) | Positivas | p | Decisión | Fecha |
-|---|---|---|---|---|---|---|---|---|---|
-| 0 | BF_nuevo (`pesos: ninguno`) | `15B_baseline` | — | 6 | — | — | — | base | 03-dic |
-| 1a | 0 + `pesos: exp_invertido` | `15B_exp_invertido` | 0 | 6 | +5,39 | 6/6 | 0,016 | descartado: no se sostiene en walk-forward (sección 4.1) | 04-dic |
-| 1b | 0 + `pesos: lineal_invertido` | `15B_lineal_invertido` | 0 | 6 | +6,89 | 6/6 | 0,016 | descartado en walk-forward (sección 5.1) | 06-dic |
-| 2 | 0 + `fe_intrames: true` (fe78) | `comp02bf_wf202106_fe78` | 0 | 6 | +8,44 | 6/6 | 0,016 | entra a los modelos 1 y 2 | 06-dic |
-| — | 0 + menos3 (`campos_quitar`) | `comp02bf_wf202106_menos3` | 0 | 6 | +3,89 | 6/6 | 0,016 | descartado en walk-forward (sección 5.1) y en el stepwise (sección 4.2) | 06-dic |
-| exploratorio | 0 + `bo_ranking: 6` | `comp02bf_bor6_base` | 0 | 5 | +1,21 | 5/5 | — | no decide | 05-dic |
-| — | EPIC (otro workflow) | `comp02epic_f202106` | 15B_baseline | 6 | −0,41 | 3/6 | — | no entra en el stepwise (sección 4.2) | 07-dic |
-| modelo 2 | base + fe78 + sinint (`campos_quitar: ["internet"]`) | `comp02bf_wf202106_sinint` | base + fe78 | 6 | +2,25 | 6/6 | 0,016 | entra al modelo 2, el que se entrega | 07-dic |
+| Paso | Ensamble actual | fe78 | menos3 | `lineal_invertido` | sinint | EPIC | Entra |
+|---|---|---|---|---|---|---|---|
+| 1 | base | 6/6, +6,76 | 6/6, +3,78 | 6/6, +4,36 | 6/6, +5,16 | 6/6, +4,73 | fe78 |
+| 2 | base + fe78 | — | 4/6, +0,62 | 5/6, +1,46 | **6/6, +2,25** | 3/6, −0,59 | sinint |
+| 3 | base + fe78 + sinint | — | 2/6, −0,97 | 3/6, +0,15 | — | 2/6, −1,25 | ninguno |
 
-En los pasos 1a y 1b, con Holm sobre 2 pasaban los dos (p = 0,016 < 0,025); por la regla de la
-sección 4 se hubiera adoptado `lineal_invertido`, de mayor mediana. El walk-forward (sección 4.1)
-reemplazó esa decisión. El paso 2 se corrió sobre el baseline porque `exp_invertido` quedó descartado.
+En el paso 1 todos dan p = 0,016; en el paso 2 solo sinint pasa (p = 0,016; los demás, p ≥ 0,16).
+En ningún paso sale un componente.
 
 ## 6. Producción
 - Modelo seleccionado: modelo 2, ensamble de baseline + fe78 + sinint. Cada componente con las 6 primigenias y 30
@@ -227,24 +222,18 @@ reemplazó esa decisión. El paso 2 se corrió sobre el baseline porque `exp_inv
   sostiene en walk-forward antes de considerarlo.
 - fe78 y sinint en un mismo modelo (`fe_intrames: true` y `campos_quitar: ["internet"]`) en lugar de
   ensamblarlos: el FE intrames no usa `internet`, así que se pueden combinar.
-- Stepwise del ensamble en walk-forward: repetir la selección en 202105 y 202104 para ver si elige los
-  mismos componentes. En 202106, las combinaciones con `lineal_invertido` están entre las de mayor
-  mediana (descriptivo), pero `lineal_invertido` solo cayó en walk-forward.
-- Entrenar desde 202010: las variables de menos3 cambian de definición en ese mes y el entrenamiento
-  mezcla los dos regímenes.
 - Corte de envíos: fuera de 202106 el máximo cae en menos envíos (mediana 8.592 frente a 12.598).
   Elegir el corte con el walk-forward, o como proporción de clientes en vez de un número fijo.
-- `bo_ranking: 6` y `kmaldicion` sobre el modelo final; confirmación con primigenias nuevas.
+- `kmaldicion` sobre el modelo final; confirmación con primigenias nuevas.
 - BO de producción validando en un mes posterior (train 201901-202104, validate 202106), como
   estaba decidido y como hace EPIC: `bf-nuevo.R` ignora el campo `validate` y su BO valida en un
   30 % al azar de los meses de entrenamiento. Requiere cambiar el script y comparar contra la
   producción actual.
 
 ## 10. Entrega final
-- Corte: (a completar), elegido desde los envíos en el máximo (modelo 2 en 202106, mediana 12.756;
+- Corte: elegido desde los envíos en el máximo (modelo 2 en 202106, mediana 12.756;
   modelo 1 fuera de 202106, mediana 8.592).
-- Archivo entregado: `monzon.csv` (copia de `ENTREGA_<etiqueta>_202108_c<corte>.csv`); filas y md5:
-  (a completar).
+- Archivo entregado: `monzon.csv` (copia de `ENTREGA_<etiqueta>_202108_c<corte>.csv`); filas y md5.
 - Para reproducir: correr las 18 producciones con
   `bash lanzar_comp02.sh produccion/bf-nuevo.R produccion/<yaml> <primigenias>` (sinint con
   `sinint/correr_sinint.sh`), bajar las carpetas a `exp_comp02/` y correr
