@@ -44,10 +44,10 @@ en el walk-forward. En producción no se usa: cada corrida hace su BO nueva (sec
 
 Pesos por mes: se definen sobre los meses de `train_final` y se normalizan a media 1 sobre las filas de
 entrenamiento. `exp_invertido`: peso 1 en el mes más viejo, se divide por 2 cada `vida_media` meses
-hacia lo reciente. `lineal_invertido`: peso n en el mes más viejo y 1 en el más reciente.
+hacia lo reciente. `lineal_invertido`: peso normalizado a media 1, queda ~1,9 en el más viejo y ~0,07 en el más
+reciente.
 
-FE intrames: `fe_intrames_grupoA.R`, copia sin cambios del script de producción del Grupo A (repo
-tomasroel/DMeyf_Competencias, `experimentos_colaborativos/v3`). Agrega 78 variables; con sus lags y
+FE intrames: `fe_intrames_grupoA.R`, copia sin cambios del script de producción del Grupo A. Agrega 78 variables; con sus lags y
 deltas quedan ~1.150 columnas.
 
 ## 4. Protocolo de decisión
