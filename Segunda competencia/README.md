@@ -3,9 +3,9 @@
 ## 1. Objetivo
 Construir la configuración final para predecir 202108 (entrega: miércoles 09-dic-2026, 23:59)
 incorporando de a uno los experimentos con efecto positivo en ganancia, cada uno controlado por una
-perilla del archivo de configuración. La decisión se toma por ganancia, no por AUC. Se pensaron dos
+perilla del archivo de configuración. La selección de experimentos y de modelos se hace por ganancia. Se pensaron dos
 modelos: el modelo 1, con componentes estables en walk-forward, y el modelo 2, definido a través
-de stepwise con componentes que muestran ganancia en 202106 (sección 4).
+de stepwise con componentes que muestran ganancia en 202106.
 
 ## 2. Workflow base: BF_nuevo
 - `BF_nuevo.ipynb` (G. Denicolay, repo DMEyF_Exp_Colaborativos), extraído celda por celda en
