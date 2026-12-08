@@ -32,7 +32,6 @@ el 15B_baseline.
 | Perilla | Valores (defecto en negrita) | Etapa | Evidencia previa | Estado |
 |---|---|---|---|---|
 | `pesos` | **`ninguno`** \| `exp_invertido` \| `lineal_invertido` | Entrenamiento (BO y final); validación y 202106 sin pesos | `exp_invertido`: Exp 15B, +7,17 M, 10/10, p Holm 0,006. `lineal_invertido`: Exp 15B, 10 primigenias, sin Holm en el diseño original (exploratorio) | descartada: `exp_invertido` no se sostiene en walk-forward (chequeado por otro grupo); `lineal_invertido` cae fuera de 202106 (sección 5.1) |
-| `vida_media` | **6** | Solo con `exp_invertido` | Fijada a priori en Exp 15B | — |
 | `fe_intrames` | **`false`** \| `true` | Después de data quality y antes de los lags/deltas | Grupo A, v3: 78 FE seleccionadas vs baseline 6/6, p = 0,016, mediana +4,62 M | componente del modelo final (fe78); walk-forward completo el 07-dic, se queda (sección 4.1) |
 | `campos_quitar` | **vacío** \| `["internet", "tmobile_app", "cmobile_app_trx"]` (menos3) \| `["internet"]` (sinint) | Después de data quality y antes del FE | Grupo "atributos que restan", Experimento 23: 501.215.000 contra baseline 500.005.000 | menos3 no entra: cae fuera de 202106 (sección 5.1); sinint entra al modelo final (sección 4.2) |
 | `bo_ranking` | **1** \| 6 | Entrenamiento final: fila de `BO_log.txt` (ordenado por AUC) que se usa | G. Denicolay, J-Clase 16. Réplica exploratoria sobre el baseline (sección 5.2): fila 6 5/5, mediana +1,21 M | no se probó sobre el modelo final; en producción queda en 1 |
