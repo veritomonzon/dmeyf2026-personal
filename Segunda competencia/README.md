@@ -116,7 +116,7 @@ deltas quedan ~1.150 columnas.
     p = 0,58).
   - Paso 3, sobre baseline + fe78 + sinint: no entra ninguno (menos3 2/6, −0,97 M; `lineal_invertido`
     3/6, +0,15 M; EPIC 2/6, −1,25 M) y no sale ninguno.
-  - Descriptivo (no decide): sinint en lugar del baseline, (sinint + fe78) − (base + fe78), gana en
+  - Descriptivo: sinint en lugar del baseline, (sinint + fe78) − (base + fe78), gana en
   6/6, mediana +3,3 M (rango +2,70 a +5,09). No cambia el modelo: se elegiría después de ver los
   resultados, no se comparó contra el modelo 2 y saca el baseline, el único componente con
   walk-forward. Queda como experimento futuro (sección 9).
