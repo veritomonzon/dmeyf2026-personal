@@ -1,0 +1,33 @@
+ensamble,n_componentes,mediana_gan_M,min_gan_M,mediana_envios
+base + fe78 + menos3 + lineal + sinint + epic,6,501.87,497.62,12514
+base + fe78 + lineal + sinint,4,501.54,494.33,12890
+base + fe78 + menos3 + lineal + epic,5,501.52,497.31,12298.5
+base + lineal + sinint + epic,4,501.5,495,12636
+base + menos3 + lineal + epic,4,501.25,495.02,12620
+base + fe78 + lineal + sinint + epic,5,501.24,497.36,12289.5
+base + menos3 + lineal + sinint + epic,5,501.09,495.53,12451.5
+base + fe78 + lineal + epic,4,500.93,497.51,12282.5
+base + lineal + epic,3,500.86,494.8,12449
+base + fe78 + menos3 + lineal + sinint,5,500.86,496.2,12687
+base + fe78 + menos3 + lineal,4,500.76,494.85,12882
+base + lineal + sinint,3,500.47,494.03,13204
+base + fe78 + menos3 + sinint + epic,5,500.42,495.46,12238.5
+base + fe78 + lineal,3,500,492.5,12343
+base + fe78 + sinint,3,499.92,491.52,12756
+base + fe78 + menos3 + epic,4,499.78,495.59,12029.5
+base + menos3 + sinint + epic,4,499.63,491.6,11988
+base + menos3 + lineal,3,499.56,494.66,13031
+base + fe78 + menos3 + sinint,4,499.41,493.52,12933
+base + fe78 + sinint + epic,4,499.12,494.29,11986
+base + fe78 + menos3,3,499.11,492.5,12566
+base + menos3 + lineal + sinint,4,499.06,496.11,12855
+base + fe78,2,498.59,489.43,12597.5
+base + menos3 + epic,3,498,492.04,11732
+base + lineal,2,497.9,492.63,12540
+base + sinint + epic,3,497.19,490.87,11147.5
+base + fe78 + epic,3,497.17,493.53,11879.5
+base + epic,2,496.37,489.6,11154
+base + menos3 + sinint,3,494.93,493.36,13033
+base + menos3,2,494.79,492.01,13018
+base + sinint,2,494.47,493.47,13277.5
+base,1,489.75,486.9,13104

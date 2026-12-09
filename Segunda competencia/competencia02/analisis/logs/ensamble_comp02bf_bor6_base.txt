@@ -1,0 +1,13 @@
+Corrida: 2026-12-04 12:06:14 | prefijo: comp02bf_bor6_base | primigenias: 333331, 444443, 555557, 666667, 121313 
+Clientes en 202106: 164114 | BAJA+2: 1098 
+       modelo gan_max_M envios
+       <char>     <num>  <int>
+1:     333331    494.94  12139
+2:     444443    491.95  12172
+3:     555557    496.65  13005
+4:     666667    490.09  13427
+5:     121313    495.40   9614
+6: ensamble_5    496.85  12358
+Mediana de las primigenias: 494.94 M
+Ensamble:              496.85 M | diferencia con la mediana: 1.91 M
+Fin: 2026-12-04 12:06:14 

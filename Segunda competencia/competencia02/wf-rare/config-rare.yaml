@@ -1,0 +1,74 @@
+directorios:  # Definidos relativos al root del repo -> al leerse en el script se pasan a absolutas para respetar los setwd()
+  datasets: "../../github/datasets"  
+  exp: "../../exp_comp02"             
+
+
+training:  
+  semilla_primigenia: [333331]
+  semillas: [777781, 333331, 444443, 555557, 666667, 121313]
+  train: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102]
+  validate: [202104]
+  train_final: [201901,201902,201903,201904,201905,201906,201907,201908,201909,201910,201911,201912,202001,202002,202003,202004,202005,202006,202007,202008,202009,202010,202011,202012,202101,202102,202103,202104]
+  future: [202106]
+  undersampling: 0.10                                                          #BASELINE
+  undersampling_final: 0.10                                                          #BASELINE
+  hp_conversion: true
+  training_pct: 100                                                            #BASELINE
+  pesos: "exp_invertido"     # ninguno | exp_invertido | lineal_invertido
+  vida_media: 6              # meses; solo se usa con exp_invertido
+  cortes: !expr seq(from = 9000, to= 15000, by = 500)
+  semillas_finales: 64
+  campos_excluidos: ["numero_de_cliente", "foto_mes", "clase_ternaria"]       #BASELINE
+
+bayesian:
+  exp_name: "comp02_p01a_expinv"
+  kmaldicion: 3                                            #BASELINE
+  ksemillerio: 32                                           #BASELINE
+  repe: 1                                                  #BASELINE
+  iteraciones: 4                                           #BASELINE
+  init: 8                                                 # 12 EVALUACIONES TOTALES (diseno inicial de mlr3mbo, fijo en 4 x 3 hiperparametros), a mlrMBO se le pasa "n_evals = iteraciones + init"
+  
+lgbm:
+  hs: #Parametros a explorar con sus rangos
+    learning_rate: !expr paradox::p_dbl(lower = 0.1, upper = 1.5)               #BASELINE
+    min_sum_hessian_in_leaf: !expr paradox::p_dbl(lower = 1.0, upper = 100)       #BASELINE
+  fijos:
+    boosting: "gbdt" # puede ir  dart  , ni pruebe random_forest
+    objective: "binary"
+    metric: "auc"    # la diapositiva pide reportar AUC
+    feature_pre_filter: FALSE
+    first_metric_only: FALSE
+    boost_from_average: TRUE
+    force_row_wise: TRUE
+    deterministic: TRUE
+    verbosity: -100
+    max_depth : -1
+    min_gain_to_split : 0
+    lambda_l1 : 0.0
+    lambda_l2 : 0.0
+    max_bin : 31
+    num_threads : 0
+
+    bagging_fraction : 1.0
+    pos_bagging_fraction : 1.0
+    neg_bagging_fraction : 1.0
+    is_unbalance : FALSE
+    scale_pos_weight : 1.0
+
+    drop_rate : 0.1
+    max_drop : 50
+    skip_drop : 0.5
+
+    extra_trees : FALSE
+
+    early_stopping : 0
+    min_data_in_leaf : 0           # fijo                       BASELINE
+    feature_fraction : 0.50        # fijo                       BASELINE
+    feature_fraction_bynode : 1.0 # fijo (diapositiva)         BASELINE
+    learning_rate : 0.005          # fijo                       BASELINE
+
+    num_iterations : 32    # se modificara
+    num_leaves : 32         # se modificara
+    min_sum_hessian_in_leaf : 1.0e-06  # se modificara
+
+notify: "https://ntfy.sh/dmeyf15b-escopetamonzon"

@@ -1,0 +1,14 @@
+Corrida: 2026-12-02 18:29:02 | prefijo: comp02_p00_base | primigenias: 333331, 444443, 555557, 666667, 121313, 777781 
+Clientes en 202106: 164114 | BAJA+2: 1098 
+       modelo gan_max_M envios
+       <char>     <num>  <int>
+1:     333331    487.04  10235
+2:     444443    484.32  13567
+3:     555557    498.37  13168
+4:     666667    481.49  11410
+5:     121313    493.32  11127
+6:     777781    485.29  10960
+7: ensamble_6    488.01  12113
+Mediana de las primigenias: 486.17 M
+Ensamble:              488.01 M | diferencia con la mediana: 1.84 M
+Fin: 2026-12-02 18:29:03 

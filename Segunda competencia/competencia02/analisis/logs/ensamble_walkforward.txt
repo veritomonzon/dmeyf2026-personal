@@ -1,0 +1,293 @@
+Corrida: 2026-12-08 07:19:42 | primigenias: 333331, 444443, 555557, 666667, 121313, 777781 
+
+Carpetas de 202106 presentes (TRUE = existe):
+       base fe78 menos3 lineal epic sinint
+333331 TRUE TRUE   TRUE   TRUE TRUE   TRUE
+444443 TRUE TRUE   TRUE   TRUE TRUE   TRUE
+555557 TRUE TRUE   TRUE   TRUE TRUE   TRUE
+666667 TRUE TRUE   TRUE   TRUE TRUE   TRUE
+121313 TRUE TRUE   TRUE   TRUE TRUE   TRUE
+777781 TRUE TRUE   TRUE   TRUE TRUE   TRUE
+
+Ganancia por fila identica a la de base_333331 (filas = componente):
+       333331 444443 555557 666667 121313 777781
+base     TRUE   TRUE   TRUE   TRUE   TRUE   TRUE
+fe78     TRUE   TRUE   TRUE   TRUE   TRUE   TRUE
+menos3   TRUE   TRUE   TRUE   TRUE   TRUE   TRUE
+lineal   TRUE   TRUE   TRUE   TRUE   TRUE   TRUE
+sinint   TRUE   TRUE   TRUE   TRUE   TRUE   TRUE
+Clientes en 202106: 164114 | BAJA+2: 1098 
+
+Ganancia por corrida en 202106:
+    primigenia componente semillas gan_max_M envios
+        <char>     <char>    <int>     <num>  <int>
+ 1:     333331       base       10    493.73  12044
+ 2:     333331       fe78       10    500.51  12283
+ 3:     333331     menos3       10    494.40  11955
+ 4:     333331     lineal       10    496.95  11408
+ 5:     333331     sinint       10    501.25  12122
+ 6:     444443       base       10    491.17  13043
+ 7:     444443       fe78       10    501.71  11291
+ 8:     444443     menos3       10    491.21  13277
+ 9:     444443     lineal       10    496.30  12584
+10:     444443     sinint       10    494.15  13595
+11:     555557       base       10    487.43  12658
+12:     555557       fe78       10    500.41  11120
+13:     555557     menos3       10    491.49  12477
+14:     555557     lineal       10    503.03  12259
+15:     555557     sinint       10    497.10  13119
+16:     666667       base       10    488.34  13165
+17:     666667       fe78       10    493.23  11436
+18:     666667     menos3       10    492.05  12986
+19:     666667     lineal       10    496.98  12760
+20:     666667     sinint       10    496.15  13861
+21:     121313       base       10    494.88  13654
+22:     121313       fe78       10    504.98  12433
+23:     121313     menos3       10    499.47  12579
+24:     121313     lineal       10    499.89  12848
+25:     121313     sinint       10    500.96  12534
+26:     777781       base       10    486.90  13574
+27:     777781       fe78       10    490.27  12356
+28:     777781     menos3       10    492.25  13976
+29:     777781     lineal       10    500.99  13651
+30:     777781     sinint       10    494.50  13073
+    primigenia componente semillas gan_max_M envios
+        <char>     <char>    <int>     <num>  <int>
+
+EPIC en 202106: estructura de las corridas
+   primigenia  filas semillas      col_prob
+       <char>  <int>    <int>        <char>
+1:     333331 164114      128  prob_final_9
+2:     444443 164114      128  prob_final_4
+3:     555557 164114      128  prob_final_1
+4:     666667 164114      128 prob_final_16
+5:     121313 164114      128 prob_final_14
+6:     777781 164114      128  prob_final_9
+
+EPIC alineada con bf-nuevo (TRUE = mismas filas y misma clase):
+333331 444443 555557 666667 121313 777781 
+  TRUE   TRUE   TRUE   TRUE   TRUE   TRUE 
+
+Ganancia de EPIC por primigenia en 202106:
+   primigenia gan_max_M envios
+       <char>     <num>  <int>
+1:     333331    489.46  10495
+2:     444443    492.68  11691
+3:     555557    483.42  12672
+4:     666667    494.56  10515
+5:     121313    493.50  11212
+6:     777781    487.46  10158
+
+Paso 1 | ensamble actual: base 
+    paso actual    tipo componente positivas mediana_dif_M min_dif_M max_dif_M
+   <num> <char>  <char>     <char>     <int>         <num>     <num>     <num>
+1:     1   base entrada       fe78         6          6.76      2.52     12.95
+2:     1   base entrada     menos3         6          3.78      2.69      8.70
+3:     1   base entrada     lineal         6          4.36      1.46     14.13
+4:     1   base entrada     sinint         6          5.16      2.30      7.77
+5:     1   base entrada       epic         6          4.73      2.17      8.44
+   p_wilcoxon
+        <num>
+1:     0.0156
+2:     0.0156
+3:     0.0156
+4:     0.0156
+5:     0.0156
+Entra: fe78 
+    paso      actual   tipo componente positivas mediana_dif_M min_dif_M
+   <num>      <char> <char>     <char>     <int>         <num>     <num>
+1:     1 base + fe78 salida       fe78         6          6.76      2.52
+   max_dif_M p_wilcoxon
+       <num>      <num>
+1:     12.95     0.0156
+
+Paso 2 | ensamble actual: base + fe78 
+    paso      actual    tipo componente positivas mediana_dif_M min_dif_M
+   <num>      <char>  <char>     <char>     <int>         <num>     <num>
+1:     2 base + fe78 entrada     menos3         4          0.62     -0.19
+2:     2 base + fe78 entrada     lineal         5          1.46     -3.15
+3:     2 base + fe78 entrada     sinint         6          2.25      0.11
+4:     2 base + fe78 entrada       epic         3         -0.59     -5.90
+   max_dif_M p_wilcoxon
+       <num>      <num>
+1:      3.84     0.1563
+2:     12.10     0.1563
+3:      4.21     0.0156
+4:      5.62     0.5781
+Entra: sinint 
+    paso               actual   tipo componente positivas mediana_dif_M
+   <num>               <char> <char>     <char>     <int>         <num>
+1:     2 base + fe78 + sinint salida       fe78         5          4.41
+2:     2 base + fe78 + sinint salida     sinint         6          2.25
+   min_dif_M max_dif_M p_wilcoxon
+       <num>     <num>      <num>
+1:     -2.22      7.73     0.0469
+2:      0.11      4.21     0.0156
+
+Paso 3 | ensamble actual: base + fe78 + sinint 
+    paso               actual    tipo componente positivas mediana_dif_M
+   <num>               <char>  <char>     <char>     <int>         <num>
+1:     3 base + fe78 + sinint entrada     menos3         2         -0.97
+2:     3 base + fe78 + sinint entrada     lineal         3          0.15
+3:     3 base + fe78 + sinint entrada       epic         2         -1.25
+   min_dif_M max_dif_M p_wilcoxon
+       <num>     <num>      <num>
+1:     -2.22      2.72     0.7812
+2:     -5.27     11.02     0.3438
+3:     -5.97      4.48     0.6562
+    paso               actual   tipo componente positivas mediana_dif_M
+   <num>               <char> <char>     <char>     <int>         <num>
+1:     3 base + fe78 + sinint salida       fe78         5          4.41
+2:     3 base + fe78 + sinint salida     sinint         6          2.25
+   min_dif_M max_dif_M p_wilcoxon
+       <num>     <num>      <num>
+1:     -2.22      7.73     0.0469
+2:      0.11      4.21     0.0156
+
+Modelo 2 (stepwise bidireccional en 202106): base + fe78 + sinint 
+
+sinint + fe78 contra base + fe78 en 202106 (descriptivo): positivas 6 de 6 | mediana 3.3 M | rango 2.7 a 5.09 M
+
+Modelos en 202106 (6 primigenias):
+     modelo mediana_gan_M min_gan_M max_gan_M mediana_envios min_envios
+     <char>         <num>     <num>     <num>          <num>      <int>
+1: baseline        489.75    486.90    494.88        13104.0      12044
+2: modelo_1        498.59    489.43    503.54        12597.5      10951
+3: modelo_2        499.92    491.52    505.83        12756.0      12380
+   max_envios          componentes
+        <int>               <char>
+1:      13654                 base
+2:      13346          base + fe78
+3:      13662 base + fe78 + sinint
+
+Combinaciones con baseline en 202106 (descriptivo):
+                                         ensamble n_componentes mediana_gan_M
+                                           <char>         <num>         <num>
+ 1: base + fe78 + menos3 + lineal + sinint + epic             6        501.87
+ 2:                 base + fe78 + lineal + sinint             4        501.54
+ 3:          base + fe78 + menos3 + lineal + epic             5        501.52
+ 4:                 base + lineal + sinint + epic             4        501.50
+ 5:                 base + menos3 + lineal + epic             4        501.25
+ 6:          base + fe78 + lineal + sinint + epic             5        501.24
+ 7:        base + menos3 + lineal + sinint + epic             5        501.09
+ 8:                   base + fe78 + lineal + epic             4        500.93
+ 9:                          base + lineal + epic             3        500.86
+10:        base + fe78 + menos3 + lineal + sinint             5        500.86
+11:                 base + fe78 + menos3 + lineal             4        500.76
+12:                        base + lineal + sinint             3        500.47
+13:          base + fe78 + menos3 + sinint + epic             5        500.42
+14:                          base + fe78 + lineal             3        500.00
+15:                          base + fe78 + sinint             3        499.92
+16:                   base + fe78 + menos3 + epic             4        499.78
+17:                 base + menos3 + sinint + epic             4        499.63
+18:                        base + menos3 + lineal             3        499.56
+19:                 base + fe78 + menos3 + sinint             4        499.41
+20:                   base + fe78 + sinint + epic             4        499.12
+21:                          base + fe78 + menos3             3        499.11
+22:               base + menos3 + lineal + sinint             4        499.06
+23:                                   base + fe78             2        498.59
+24:                          base + menos3 + epic             3        498.00
+25:                                 base + lineal             2        497.90
+26:                          base + sinint + epic             3        497.19
+27:                            base + fe78 + epic             3        497.17
+28:                                   base + epic             2        496.37
+29:                        base + menos3 + sinint             3        494.93
+30:                                 base + menos3             2        494.79
+31:                                 base + sinint             2        494.47
+32:                                          base             1        489.75
+                                         ensamble n_componentes mediana_gan_M
+                                           <char>         <num>         <num>
+    min_gan_M mediana_envios
+        <num>          <num>
+ 1:    497.62        12514.0
+ 2:    494.33        12890.0
+ 3:    497.31        12298.5
+ 4:    495.00        12636.0
+ 5:    495.02        12620.0
+ 6:    497.36        12289.5
+ 7:    495.53        12451.5
+ 8:    497.51        12282.5
+ 9:    494.80        12449.0
+10:    496.20        12687.0
+11:    494.85        12882.0
+12:    494.03        13204.0
+13:    495.46        12238.5
+14:    492.50        12343.0
+15:    491.52        12756.0
+16:    495.59        12029.5
+17:    491.60        11988.0
+18:    494.66        13031.0
+19:    493.52        12933.0
+20:    494.29        11986.0
+21:    492.50        12566.0
+22:    496.11        12855.0
+23:    489.43        12597.5
+24:    492.04        11732.0
+25:    492.63        12540.0
+26:    490.87        11147.5
+27:    493.53        11879.5
+28:    489.60        11154.0
+29:    493.36        13033.0
+30:    492.01        13018.0
+31:    493.47        13277.5
+32:    486.90        13104.0
+    min_gan_M mediana_envios
+        <num>          <num>
+
+Walk-forward del modelo 1 (A = base, B = base + fe78), por primigenia:
+       mes primigenia semillas_A semillas_B gan_A_M gan_B_M dif_M envios_A
+     <num>     <char>      <int>      <int>   <num>   <num> <num>    <int>
+ 1: 202106     333331         NA         NA  493.73  501.62  7.88    12044
+ 2: 202106     444443         NA         NA  491.17  496.80  5.63    13043
+ 3: 202106     555557         NA         NA  487.43  500.38 12.95    12658
+ 4: 202106     666667         NA         NA  488.34  492.39  4.05    13165
+ 5: 202106     121313         NA         NA  494.88  503.54  8.66    13654
+ 6: 202106     777781         NA         NA  486.90  489.43  2.52    13574
+ 7: 202105     333331         10         10  301.22  300.94 -0.27     7754
+ 8: 202105     444443         10         10  291.80  295.65  3.85     7376
+ 9: 202105     555557         10         10  298.07  296.34 -1.73     7908
+10: 202105     666667         10         10  291.76  293.42  1.66     7428
+11: 202105     121313         10         10  288.93  291.88  2.95     8896
+12: 202105     777781         10         10  289.98  293.28  3.30     8090
+13: 202104     333331         10         10  564.31  570.81  6.50     8866
+14: 202104     444443         10         10  566.10  567.40  1.29     9572
+15: 202104     555557         10         10  563.81  566.02  2.22     9929
+16: 202104     666667         10         10  568.32  566.17 -2.15     8147
+17: 202104     121313         10         10  565.30  567.56  2.26     9285
+18: 202104     777781         10         10  566.72  567.71  0.99     9225
+    envios_B
+       <int>
+ 1:    12453
+ 2:    12354
+ 3:    12869
+ 4:    12742
+ 5:    10951
+ 6:    13346
+ 7:     8531
+ 8:     8050
+ 9:     8432
+10:     7982
+11:     8290
+12:    10119
+13:     9436
+14:     8974
+15:     9698
+16:     8194
+17:     9378
+18:     8653
+
+Walk-forward del modelo 1, resumen por mes:
+      mes     n positivas mediana_dif_M min_dif_M max_dif_M p_wilcoxon
+    <num> <int>     <int>         <num>     <num>     <num>      <num>
+1: 202106     6         6          6.76      2.52     12.95     0.0156
+2: 202105     6         4          2.30     -1.73      3.85     0.1094
+3: 202104     6         5          1.75     -2.15      6.50     0.0781
+   mediana_envios_B min_envios_B max_envios_B
+              <num>        <int>        <int>
+1:          12597.5        10951        13346
+2:           8361.0         7982        10119
+3:           9176.0         8194         9698
+
+Envios en el maximo del modelo 1, todos los meses (n = 18 ): mediana 9407 | rango 7982 - 13346 
+
+Fin: 2026-12-08 07:19:53 

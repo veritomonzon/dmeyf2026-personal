@@ -1,0 +1,18 @@
+paso,actual,tipo,componente,positivas,mediana_dif_M,min_dif_M,max_dif_M,p_wilcoxon
+1,base,entrada,fe78,6,6.76,2.52,12.95,0.0156
+1,base,entrada,menos3,6,3.78,2.69,8.7,0.0156
+1,base,entrada,lineal,6,4.36,1.46,14.13,0.0156
+1,base,entrada,sinint,6,5.16,2.3,7.77,0.0156
+1,base,entrada,epic,6,4.73,2.17,8.44,0.0156
+1,base + fe78,salida,fe78,6,6.76,2.52,12.95,0.0156
+2,base + fe78,entrada,menos3,4,0.62,-0.19,3.84,0.1563
+2,base + fe78,entrada,lineal,5,1.46,-3.15,12.1,0.1563
+2,base + fe78,entrada,sinint,6,2.25,0.11,4.21,0.0156
+2,base + fe78,entrada,epic,3,-0.59,-5.9,5.62,0.5781
+2,base + fe78 + sinint,salida,fe78,5,4.41,-2.22,7.73,0.0469
+2,base + fe78 + sinint,salida,sinint,6,2.25,0.11,4.21,0.0156
+3,base + fe78 + sinint,entrada,menos3,2,-0.97,-2.22,2.72,0.7812
+3,base + fe78 + sinint,entrada,lineal,3,0.15,-5.27,11.02,0.3438
+3,base + fe78 + sinint,entrada,epic,2,-1.25,-5.97,4.48,0.6562
+3,base + fe78 + sinint,salida,fe78,5,4.41,-2.22,7.73,0.0469
+3,base + fe78 + sinint,salida,sinint,6,2.25,0.11,4.21,0.0156

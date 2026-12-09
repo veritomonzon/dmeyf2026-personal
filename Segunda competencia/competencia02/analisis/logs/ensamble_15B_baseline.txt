@@ -1,0 +1,13 @@
+Corrida: 2026-12-02 18:28:26 | prefijo: 15B_baseline | primigenias: 333331, 444443, 555557, 666667, 121313 
+Clientes en 202106: 164114 | BAJA+2: 1098 
+       modelo gan_max_M envios
+       <char>     <num>  <int>
+1:     333331    493.73  12044
+2:     444443    491.17  13043
+3:     555557    487.43  12658
+4:     666667    488.34  13165
+5:     121313    494.88  13654
+6: ensamble_5    495.82  12682
+Mediana de las primigenias: 491.17 M
+Ensamble:              495.82 M | diferencia con la mediana: 4.65 M
+Fin: 2026-12-02 18:28:27 

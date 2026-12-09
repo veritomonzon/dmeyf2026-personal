@@ -1,0 +1,4 @@
+mes,n,positivas,mediana_dif_M,min_dif_M,max_dif_M,p_wilcoxon,mediana_envios_B,min_envios_B,max_envios_B
+202106,6,6,6.76,2.52,12.95,0.0156,12597.5,10951,13346
+202105,6,4,2.3,-1.73,3.85,0.1094,8361,7982,10119
+202104,6,5,1.75,-2.15,6.5,0.0781,9176,8194,9698

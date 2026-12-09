@@ -1,0 +1,37 @@
+Corrida: 2026-12-09 07:11:57 | componentes: comp02bf_prod_base, comp02bf_prod_fe78, comp02bf_prod_sinint | primigenias: 333331, 444443, 555557, 666667, 121313, 777781 | corte final: 12756 
+Corridas leidas: 18 | clientes de 202108 : 164647 
+              componente primigenia clientes prob_media prob_max
+                  <char>      <num>    <int>      <num>    <num>
+ 1:   comp02bf_prod_base     333331   164647    0.03465  0.99914
+ 2:   comp02bf_prod_base     444443   164647    0.03220  0.99935
+ 3:   comp02bf_prod_base     555557   164647    0.03337  0.99921
+ 4:   comp02bf_prod_base     666667   164647    0.03469  0.99943
+ 5:   comp02bf_prod_base     121313   164647    0.03248  0.99944
+ 6:   comp02bf_prod_base     777781   164647    0.04284  0.99431
+ 7:   comp02bf_prod_fe78     333331   164647    0.03366  0.99948
+ 8:   comp02bf_prod_fe78     444443   164647    0.03233  0.99966
+ 9:   comp02bf_prod_fe78     555557   164647    0.03259  0.99934
+10:   comp02bf_prod_fe78     666667   164647    0.03537  0.99940
+11:   comp02bf_prod_fe78     121313   164647    0.03141  0.99968
+12:   comp02bf_prod_fe78     777781   164647    0.04177  0.99593
+13: comp02bf_prod_sinint     333331   164647    0.03444  0.99920
+14: comp02bf_prod_sinint     444443   164647    0.03194  0.99930
+15: comp02bf_prod_sinint     555557   164647    0.03319  0.99914
+16: comp02bf_prod_sinint     666667   164647    0.03445  0.99939
+17: comp02bf_prod_sinint     121313   164647    0.03231  0.99938
+18: comp02bf_prod_sinint     777781   164647    0.04249  0.99382
+Ensamble: 164647 clientes | prob en el corte final ( 12756 envios): 0.05831 
+Correlacion de Spearman entre componentes:
+                     comp02bf_prod_base comp02bf_prod_fe78 comp02bf_prod_sinint
+comp02bf_prod_base               1.0000             0.9889               0.9998
+comp02bf_prod_fe78               0.9889             1.0000               0.9887
+comp02bf_prod_sinint             0.9998             0.9887               1.0000
+Top 12756 | en comun entre comp02bf_prod_base y comp02bf_prod_fe78 : 11999 ( 94.1 % )
+Top 12756 | en comun entre comp02bf_prod_base y comp02bf_prod_sinint : 12620 ( 98.9 % )
+Top 12756 | en comun entre comp02bf_prod_fe78 y comp02bf_prod_sinint : 11978 ( 93.9 % )
+Top 12756 | en comun entre comp02bf_prod_base y el ensamble: 12512 ( 98.1 % )
+Top 12756 | en comun entre comp02bf_prod_fe78 y el ensamble: 12232 ( 95.9 % )
+Top 12756 | en comun entre comp02bf_prod_sinint y el ensamble: 12498 ( 98 % )
+Entrega: Segunda competencia/competencia02/entrega_final/monzon.csv | filas: 12756 
+md5 de la entrega: a831512285a3a02df49d10a46983c6b6 
+Fin: 2026-12-09 07:11:58 
